@@ -428,13 +428,5 @@ if [ "$2" = pack ]; then
     mv -v "${dlls[@]}" ..
     popd
     rm -rf artifact/tmp
-    
-    toolchain_packages() {
-        local files=$(command -v ${CC#ccache } ${CXX#ccache } $AR)
-        for file in "${toolchain_dlls[@]}"; do
-            [[ -f artifact/${file##*/} ]] && files+=" $file"
-        done
-        dpkg-query -S $files | cut -d: -f1 | xargs dpkg-query -W
-    }
-    build_details $build toolchain_packages > artifact/build-details.md
+
 fi
