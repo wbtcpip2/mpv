@@ -13,7 +13,7 @@ build_subrandr() {
 }
 
 build_details() {
-    ./ci/build-details.py "$1"
+    python3 ./ci/build-details.py "$1"
     shift
     echo "### Packages"
     echo
