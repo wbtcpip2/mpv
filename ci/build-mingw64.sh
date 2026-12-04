@@ -407,8 +407,7 @@ if [ "$2" = pack ]; then
     cp -v $build/libmpv-*.dll artifact/tmp/
     cp -p "$prefix_dir/bin/"*.dll artifact/tmp/
     shopt -s nullglob
-    toolchain_dlls=(/usr/lib/gcc/$TARGET/*-posix/*.dll /usr/$TARGET/lib/*.dll)
-    for file in "${toolchain_dlls[@]}"; do
+    for file in /usr/lib/gcc/$TARGET/*-posix/*.dll /usr/$TARGET/lib/*.dll; do
         cp -p "$file" artifact/tmp/
     done
     # pick DLLs we need
