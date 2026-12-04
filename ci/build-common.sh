@@ -12,12 +12,3 @@ build_subrandr() {
     popd
 }
 
-build_details() {
-    python3 ./ci/build-details.py "$1"
-    shift
-    echo "### Packages"
-    echo
-    echo '```'
-    "$@"
-    echo '```'
-}
